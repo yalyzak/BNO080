@@ -2,11 +2,12 @@ import keyboard
 import serial
 import threading
 import time
-from bereshit.Vector3 import Vector3
-from bereshit.Quaternion import Quaternion
+from bereshit import Component, Quaternion, Vector3
 
-class readData:
+
+class readData(Component):
     def __init__(self, port='COM4', baud_rate=9600):
+        super(readData, self).__init__()
         self.port = port
         self.baud_rate = baud_rate
         self.ser = None
